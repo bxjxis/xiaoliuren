@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#C4862A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0C09"  media="(prefers-color-scheme: dark)">
+
+  <!-- PWA 元信息 -->
+  <meta name="application-name" content="小六壬">
+  <meta name="description"      content="小六壬起课 — 传统占卜轻应用，支持时课与数课">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable"          content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title"            content="小六壬">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png">
+
+  <!-- 标准图标 -->
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 样式 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>小六壬起课</title>
+</head>
+<body>
+
+  <!-- ── 仪式动画遮罩 ─────────────────────────────────────────── -->
+  <div id="ritual-overlay" class="ritual-overlay" role="status" aria-live="polite" aria-label="起卦中">
+    <div class="ritual-rings">
+      <div class="ritual-ring"></div>
+      <div class="ritual-ring"></div>
+      <div class="ritual-ring"></div>
+      <div id="ritual-spinner" class="ritual-spinner serif">大安</div>
+    </div>
+    <div class="ritual-label">· 起课中 ·</div>
+  </div>
+
+  <!-- ── 主容器 ────────────────────────────────────────────────── -->
+  <div class="app-container">
+
+    <!-- 顶栏 -->
+    <header class="app-header">
+      <div class="header-meta">Xiao Liu Ren · Oracle</div>
+      <h1 class="app-title serif">小六壬起课</h1>
+      <p class="app-subtitle">时课 · 数课 · 六宫推演</p>
+    </header>
+
+    <!-- 主体 -->
+    <main class="app-main">
+
+      <!-- 模式选择 -->
+      <div class="mode-selector" role="tablist" aria-label="起课模式">
+        <button
+          class="mode-tab active"
+          role="tab"
+          data-mode="time"
+          aria-selected="true"
+          aria-controls="time-panel"
+        >
+          <span class="tab-icon">☯</span>
+          时课
+        </button>
+        <button
+          class="mode-tab"
+          role="tab"
+          data-mode="numbers"
+          aria-selected="false"
+          aria-controls="numbers-panel"
+        >
+          <span class="tab-icon">卜</span>
+          数课
+        </button>
+      </div>
+
+      <!-- 时课面板 -->
+      <section id="time-panel" class="panel" role="tabpanel" aria-label="时课">
+        <div class="time-info-card">
+          <div class="time-info-block">
+            <div class="time-info-label">当前时刻</div>
+            <div class="time-info-value" id="current-date">载入中…</div>
+            <div class="time-info-label" style="margin-top:4px">以公历月日时起课</div>
+          </div>
+          <div class="time-zhi-badge" aria-label="当前时辰">
+            <div class="time-zhi-char serif" id="current-zhi-char">—</div>
+            <div class="time-zhi-text"  id="current-zhi-text">时辰</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数课面板 -->
+      <section id="numbers-panel" class="panel hidden" role="tabpanel" aria-label="数课">
+        <p class="numbers-hint">心中默想所问之事，随机报出三个正整数</p>
+        <div class="numbers-grid">
+
+          <div class="number-input-wrap">
+            <label class="number-input-label" for="num-input-1">第一数</label>
+            <input
+              id="num-input-1"
+              class="number-input"
+              type="number"
+              min="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="？"
+              aria-label="第一数"
+            >
+          </div>
+
+          <div class="number-input-wrap">
+            <label class="number-input-label" for="num-input-2">第二数</label>
+            <input
+              id="num-input-2"
+              class="number-input"
+              type="number"
+              min="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="？"
+              aria-label="第二数"
+            >
+          </div>
+
+          <div class="number-input-wrap">
+            <label class="number-input-label" for="num-input-3">第三数</label>
+            <input
+              id="num-input-3"
+              class="number-input"
+              type="number"
+              min="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="？"
+              aria-label="第三数"
+            >
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 起卦按钮 -->
+      <div class="divine-btn-wrap">
+        <button id="divine-btn" class="divine-btn" aria-label="开始起卦">
+          <span class="btn-icon">☽</span>
+          起  卦
+        </button>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="divider" id="result-divider" style="display:none">卦象</div>
+
+      <!-- ── 结果区域 ─────────────────────────────────────────── -->
+      <section id="result-container" class="result-container" aria-live="polite">
+
+        <!-- 起课路径三步 -->
+        <div class="steps-row" id="result-steps" role="list" aria-label="起课路径">
+          <!-- 由 JS 渲染 -->
+        </div>
+
+        <!-- 六宫转盘 -->
+        <div class="wheel-section">
+          <div class="wheel-label">· 六宫分布 ·</div>
+          <div id="oracle-wheel" class="oracle-wheel" role="img" aria-label="六宫转盘">
+            <!-- 由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 结果宫位大卡 -->
+        <div class="result-card-wrap">
+          <div id="result-palace" aria-live="polite">
+            <!-- 由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 解读 -->
+        <div id="result-interpretation" class="interpretation">
+          <!-- 由 JS 渲染 -->
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 底部 -->
+    <footer class="app-footer">
+      <p class="footer-text">小六壬 · 六宫推演 · 仅供参考</p>
+    </footer>
+
+  </div><!-- .app-container -->
+
+  <!-- 脚本（注意：divination.js 必须在 app.js 之前） -->
+  <script src="js/divination.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- 结果区域显示时同步显示分隔线 -->
+  <script>
+    const _obs = new MutationObserver(() => {
+      const c = document.getElementById('result-container');
+      const d = document.getElementById('result-divider');
+      if (c && d) d.style.display = c.classList.contains('visible') ? '' : 'none';
+    });
+    _obs.observe(document.getElementById('result-container'), { attributes: true, attributeFilter: ['class'] });
+  </script>
+
+</body>
+</html>

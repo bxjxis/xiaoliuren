@@ -1,0 +1,892 @@
+/* ================================================================
+   小六壬起课 — 样式表
+   新中式极简风 · 支持 Dark Mode · 手机端优先
+   ================================================================ */
+
+/* ── CSS 自定义属性 (Light Mode) ─────────────────────────────── */
+:root {
+  /* 背景层 */
+  --bg-base:     #F5F0E8;
+  --bg-surface:  #FDFAF4;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay:  rgba(0, 0, 0, 0.72);
+
+  /* 文字 */
+  --text-primary:   #1A1208;
+  --text-secondary: #5C4A2A;
+  --text-muted:     #A08060;
+  --text-inverse:   #FAF7F0;
+
+  /* 品牌色 */
+  --gold:        #C4862A;
+  --gold-light:  #E8B96A;
+  --gold-faint:  rgba(196, 134, 42, 0.12);
+  --ink:         #1A1208;
+
+  /* 吉凶色 */
+  --color-auspicious:       #2B6A42;
+  --color-auspicious-bg:    rgba(43, 106, 66, 0.08);
+  --color-inauspicious:     #9B2335;
+  --color-inauspicious-bg:  rgba(155, 35, 53, 0.08);
+
+  /* 六宫专属色 */
+  --palace-daan:     #2B6A42;
+  --palace-liulian:  #3A6A8A;
+  --palace-suxi:     #C05020;
+  --palace-chikou:   #9B2335;
+  --palace-xiaoji:   #7A5C18;
+  --palace-kongwang: #5A5A6A;
+
+  /* 边框 */
+  --border:       rgba(180, 150, 100, 0.25);
+  --border-light: rgba(180, 150, 100, 0.12);
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 4px rgba(80, 50, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(80, 50, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(80, 50, 0, 0.16);
+
+  /* 尺寸 */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* 过渡 */
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.16s ease;
+  --transition-spring: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Dark Mode ───────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base:     #0E0C09;
+    --bg-surface:  #171410;
+    --bg-elevated: #201D18;
+    --bg-overlay:  rgba(0, 0, 0, 0.85);
+
+    --text-primary:   #EDE6D8;
+    --text-secondary: #A89070;
+    --text-muted:     #6A5840;
+    --text-inverse:   #1A1208;
+
+    --gold:        #D4962A;
+    --gold-light:  #E8B86A;
+    --gold-faint:  rgba(212, 150, 42, 0.14);
+
+    --color-auspicious:       #52B788;
+    --color-auspicious-bg:    rgba(82, 183, 136, 0.10);
+    --color-inauspicious:     #E07088;
+    --color-inauspicious-bg:  rgba(224, 112, 136, 0.10);
+
+    --palace-daan:     #52B788;
+    --palace-liulian:  #5A9AC0;
+    --palace-suxi:     #E8804A;
+    --palace-chikou:   #E07088;
+    --palace-xiaoji:   #C4A040;
+    --palace-kongwang: #909098;
+
+    --border:       rgba(255, 220, 150, 0.12);
+    --border-light: rgba(255, 220, 150, 0.06);
+
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ── 重置 & 基础 ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 中文衬线字体类 */
+.serif {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+}
+
+/* ── 布局容器 ────────────────────────────────────────────────── */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 顶栏 ────────────────────────────────────────────────────── */
+.app-header {
+  position: relative;
+  padding: 56px 24px 28px;
+  text-align: center;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.header-meta {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.app-title {
+  font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: clamp(28px, 7vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+/* ── 主内容 ──────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 0 0 48px;
+}
+
+/* ── 模式选项卡 ──────────────────────────────────────────────── */
+.mode-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 20px 20px 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 4px;
+}
+
+.mode-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mode-tab .tab-icon {
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+.mode-tab.active {
+  background: var(--gold);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-tab.active .tab-icon { opacity: 1; }
+
+/* ── 面板 ────────────────────────────────────────────────────── */
+.panel {
+  padding: 20px;
+  transition: var(--transition);
+}
+
+.panel.hidden {
+  display: none;
+}
+
+/* ── 时课面板 ────────────────────────────────────────────────── */
+.time-info-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.time-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.time-info-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.time-info-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.time-zhi-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  gap: 2px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.time-zhi-char {
+  font-family: "Noto Serif SC", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.time-zhi-text {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── 数课面板 ────────────────────────────────────────────────── */
+.numbers-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 14px;
+  letter-spacing: 0.05em;
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.number-input-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.number-input-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.number-input {
+  width: 100%;
+  height: 60px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.number-input::placeholder {
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.number-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-faint);
+}
+
+/* 数字输入框抖动动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.shake .numbers-grid {
+  animation: shake 0.45s ease;
+}
+
+/* ── 起卦按钮 ────────────────────────────────────────────────── */
+.divine-btn-wrap {
+  padding: 4px 20px 0;
+}
+
+.divine-btn {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--gold), #A06018);
+  color: #FFF8E8;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-family: "Noto Serif SC", serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(196, 134, 42, 0.35);
+  transition: var(--transition-spring);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.divine-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: inherit;
+}
+
+.divine-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 10px rgba(196, 134, 42, 0.25);
+}
+
+.divine-btn .btn-icon {
+  font-size: 20px;
+}
+
+/* ── 仪式动画遮罩 ─────────────────────────────────────────────── */
+.ritual-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ritual-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.ritual-rings {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.ritual-ring {
+  position: absolute;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.ritual-ring:nth-child(1) { inset: 0; animation: ring-spin 3s linear infinite; }
+.ritual-ring:nth-child(2) { inset: 12px; animation: ring-spin 2s linear infinite reverse; opacity: 0.3; }
+.ritual-ring:nth-child(3) { inset: 24px; animation: ring-spin 1.5s linear infinite; opacity: 0.2; }
+
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.ritual-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Noto Serif SC", serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  transition: color 0.3s ease;
+}
+
+@keyframes char-flip {
+  0%   { opacity: 0; transform: rotateX(90deg) scale(0.8); }
+  40%  { opacity: 1; transform: rotateX(0deg) scale(1.05); }
+  70%  { transform: rotateX(0deg) scale(1); }
+  100% { opacity: 0; transform: rotateX(-90deg) scale(0.8); }
+}
+
+.ritual-label {
+  font-size: 13px;
+  color: rgba(200, 170, 100, 0.7);
+  letter-spacing: 0.3em;
+}
+
+/* ── 分隔线 ──────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── 结果容器 ────────────────────────────────────────────────── */
+.result-container {
+  padding: 0 20px 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s var(--transition-spring);
+}
+
+.result-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* ── 起课路径（三步） ─────────────────────────────────────────── */
+.steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.step-card {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--step-color, var(--gold));
+  opacity: 0.6;
+}
+
+.step-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.step-sublabel {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.step-palace-name {
+  font-family: "Noto Serif SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--step-color, var(--text-primary));
+  margin-top: 2px;
+}
+
+.step-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+/* ── 六宫转盘 ────────────────────────────────────────────────── */
+.wheel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.wheel-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.oracle-wheel {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.wheel-center-ring {
+  position: absolute;
+  inset: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.wheel-center-ring::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--border-light);
+  border-radius: 50%;
+}
+
+/* SVG 连线层 */
+.wheel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wheel-palace {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transform: translate(-50%, -50%);
+  transition: var(--transition-spring);
+}
+
+/* 按序号的绝对定位（圆心 130,130，半径 100） */
+/* 1=大安(270°) 2=留连(330°) 3=速喜(30°) 4=赤口(90°) 5=小吉(150°) 6=空亡(210°) */
+.wheel-palace.p1 { left: 130px; top:  30px; }  /* top     */
+.wheel-palace.p2 { left: 217px; top:  80px; }  /* top-right */
+.wheel-palace.p3 { left: 217px; top: 180px; }  /* bottom-right */
+.wheel-palace.p4 { left: 130px; top: 230px; }  /* bottom  */
+.wheel-palace.p5 { left:  43px; top: 180px; }  /* bottom-left */
+.wheel-palace.p6 { left:  43px; top:  80px; }  /* top-left */
+
+.wheel-palace-name {
+  font-family: "Noto Serif SC", serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.wheel-palace-role {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* 高亮状态 */
+.wheel-palace.is-step {
+  border-color: var(--step-color, var(--gold));
+  background: color-mix(in srgb, var(--step-color, var(--gold)) 8%, var(--bg-elevated));
+}
+
+.wheel-palace.is-step .wheel-palace-name {
+  color: var(--step-color, var(--gold));
+}
+
+.wheel-palace.is-result {
+  border-width: 2.5px;
+  border-color: var(--step-color, var(--gold));
+  background: color-mix(in srgb, var(--step-color, var(--gold)) 14%, var(--bg-elevated));
+  transform: translate(-50%, -50%) scale(1.18);
+  z-index: 10;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--step-color, var(--gold)) 20%, transparent);
+}
+
+.wheel-palace.is-result .wheel-palace-name {
+  font-size: 15px;
+  color: var(--step-color, var(--gold));
+}
+
+/* ── 结果大卡 ────────────────────────────────────────────────── */
+.result-card-wrap {
+  margin-bottom: 16px;
+}
+
+.result-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--result-color, var(--gold));
+}
+
+.result-card.auspicious {
+  --result-color: var(--color-auspicious);
+  background: color-mix(in srgb, var(--color-auspicious) 4%, var(--bg-elevated));
+}
+
+.result-card.inauspicious {
+  --result-color: var(--color-inauspicious);
+  background: color-mix(in srgb, var(--color-inauspicious) 4%, var(--bg-elevated));
+}
+
+.result-nature-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: "Noto Serif SC", serif;
+  margin-bottom: 12px;
+}
+
+.auspicious .result-nature-badge {
+  background: var(--color-auspicious-bg);
+  color: var(--color-auspicious);
+  border: 1px solid var(--color-auspicious);
+}
+
+.inauspicious .result-nature-badge {
+  background: var(--color-inauspicious-bg);
+  color: var(--color-inauspicious);
+  border: 1px solid var(--color-inauspicious);
+}
+
+.result-big-char {
+  font-family: "Noto Serif SC", serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--result-color, var(--gold));
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--result-color, var(--gold)) 30%, transparent);
+}
+
+.result-name {
+  font-family: "Noto Serif SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.result-brief {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* ── 解读面板 ────────────────────────────────────────────────── */
+.interpretation {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.interp-section {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.interp-section:last-child {
+  border-bottom: none;
+}
+
+.interp-section h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.interp-section h4::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.interp-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.interp-keywords {
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keyword-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-base);
+  letter-spacing: 0.05em;
+}
+
+/* ── 步骤卡颜色变量（由 JS 注入） ───────────────────────────── */
+/* 通过 CSS 变量 --step-color 控制，在 JS 中用 style 属性注入 */
+
+/* ── Toast 提示 ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 2000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── 底部信息 ────────────────────────────────────────────────── */
+.app-footer {
+  padding: 20px 24px 32px;
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── 工具类 ──────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── 动画 ────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fade-in  { animation: fade-in  0.4s ease both; }
+.scale-in { animation: scale-in 0.4s var(--transition-spring) both; }
+
+/* ── 无障碍：减少动画 ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── 平板以上适配 ────────────────────────────────────────────── */
+@media (min-width: 540px) {
+  .app-header { padding-top: 48px; }
+  .app-title  { font-size: 36px; }
+}

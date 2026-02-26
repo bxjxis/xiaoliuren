@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 背景 -->
+  <rect width="512" height="512" rx="112" fill="#1A1208"/>
+
+  <!-- 外圆环 -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#C4862A" stroke-width="6" opacity="0.7"/>
+  <!-- 内圆环 -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#C4862A" stroke-width="2" opacity="0.35"/>
+
+  <!-- 六个宫位点（正六边形，半径130） -->
+  <!-- 1=大安(270°=top), 2=留连(330°), 3=速喜(30°), 4=赤口(90°=bottom), 5=小吉(150°), 6=空亡(210°) -->
+  <!-- R=130: cos/sin 计算 -->
+  <!-- p1 top:     (256, 126) -->
+  <!-- p2 top-r:   (369, 191) -->
+  <!-- p3 bot-r:   (369, 321) -->
+  <!-- p4 bottom:  (256, 386) -->
+  <!-- p5 bot-l:   (143, 321) -->
+  <!-- p6 top-l:   (143, 191) -->
+
+  <!-- 六边形连线（淡金色） -->
+  <polygon
+    points="256,126 369,191 369,321 256,386 143,321 143,191"
+    fill="none" stroke="#C4862A" stroke-width="1.5" opacity="0.4"
+  />
+
+  <!-- 宫位小圆点 -->
+  <circle cx="256" cy="126" r="12" fill="#C4862A" opacity="0.9"/>
+  <circle cx="369" cy="191" r="12" fill="#C4862A" opacity="0.6"/>
+  <circle cx="369" cy="321" r="12" fill="#C4862A" opacity="0.7"/>
+  <circle cx="256" cy="386" r="12" fill="#C4862A" opacity="0.5"/>
+  <circle cx="143" cy="321" r="12" fill="#C4862A" opacity="0.8"/>
+  <circle cx="143" cy="191" r="12" fill="#C4862A" opacity="0.55"/>
+
+  <!-- 中心大字"卜"（占卜符号） -->
+  <text
+    x="256" y="300"
+    text-anchor="middle"
+    font-family="'Noto Serif SC', 'Source Han Serif', 'SimSun', serif"
+    font-size="180"
+    font-weight="700"
+    fill="#C4862A"
+    letter-spacing="0"
+  >卜</text>
+</svg>
